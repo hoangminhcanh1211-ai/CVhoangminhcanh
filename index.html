@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoàng Minh Cảnh – UX/UI Designer | HaraSocial (Haravan)</title>
+  <meta name="description" content="CV điện tử song ngữ (VI/EN) của Hoàng Minh Cảnh ứng tuyển UX/UI Designer – HaraSocial (Haravan). Tối giản, chuyên nghiệp, nhanh, chuẩn SEO & a11y.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* White · Yellow theme */
+      --bg:#FFFFFF;            /* page background (always light) */
+      --panel:#FFFFFF;         /* card background */
+      --text:#0F172A;          /* primary text (navy) */
+      --muted:#334155;         /* secondary text (high contrast) */
+      --line:#E5E7EB;          /* borders */
+      --shadow:0 14px 40px rgba(2,6,23,.08);
+      --yellow:#F5B301;        /* primary yellow */
+      --yellow-soft:#FFF3B0;   /* soft yellow for hero top */
+      --yellow-mid:#FFD361;    /* mid yellow for hero middle */
+      --chip:#F8FAFC;          /* subtle chip background */
+      --radius:20px;
+    }
+    :root{color-scheme: light;} /* force light theme, ignore OS dark mode */
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.65}
+    a{color:#0F172A;text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1080px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line)}
+    @media (prefers-color-scheme: dark){header{background:rgba(11,12,15,.75)}}
+    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .brand .dot{width:12px;height:12px;border-radius:999px;background:conic-gradient(from 0deg, var(--yellow), #fff, var(--yellow));box-shadow:0 0 0 4px rgba(245,179,1,.18)}
+    .tag{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px;letter-spacing:.3px;background:var(--chip)}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none;transition:transform .15s ease, box-shadow .2s ease, background .2s ease}
+    .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .lang-toggle{border:1px solid var(--line);background:var(--panel);border-radius:12px;display:flex;overflow:hidden}
+    .lang-toggle button{padding:8px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-weight:700}
+    .lang-toggle button.active{color:var(--text);background:var(--chip)}
+
+    /* Hero (yellow band like screenshot) */
+    .hero{position:relative;display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:48px 32px;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;background:linear-gradient(180deg,var(--yellow-soft),var(--yellow-mid) 60%,#FFC53A)}
+    .hero:before{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:radial-gradient(120% 120% at 0% 100%, rgba(255,255,255,.35), transparent 40%),radial-gradient(120% 120% at 100% 100%, rgba(255,255,255,.35), transparent 40%)}
+    .avatar{width:200px;height:200px;border-radius:999px;padding:6px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+    .avatar-inner{width:100%;height:100%;border-radius:999px;border:2px dashed rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#1f2937;font-size:13px;background:#fff;overflow:hidden}
+    .avatar-inner img{width:100%;height:100%;object-fit:cover;border-radius:999px}
+    .hero h1{margin:0 0 8px;font-size:40px;letter-spacing:.2px;color:#0F172A}
+    .subtitle{margin:0 0 12px;color:#1f2937;font-weight:600}
+    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chip{padding:8px 12px;border-radius:999px;background:#FFF;border:1px solid rgba(0,0,0,.08);font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:transform .15s ease}
+    .chip:hover{transform:translateY(-1px)}
+
+    .hero-about{margin-top:6px;max-width:720px;color:#1f2937}
+    .hero-cta{margin-top:16px;display:flex;gap:12px;align-items:center}
+    .btn-primary{background:#0F172A;color:#fff;border-color:transparent}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(15,23,42,.25)}
+
+    .hero-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+    .list{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:14px}
+
+    /* Sections */
+    section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;margin:22px 0;box-shadow:var(--shadow);opacity:0;transform:translateY(18px) scale(.985);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+    section.revealed{opacity:1;transform:none}
+    section h2{margin:0 0 16px;font-size:21px;letter-spacing:.3px;display:flex;align-items:center;gap:10px}
+    section h2 .mark{display:inline-block;width:66px;height:4px;border-radius:999px;background:var(--yellow)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(180deg,rgba(250,250,250,.85),rgba(255,255,255,1));transition:transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(2,6,23,.08)}
+    .muted{color:var(--muted)}
+    ul{margin:10px 0 0 18px;padding:0}
+    li{margin-bottom:6px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .thumb{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:160px;background:linear-gradient(135deg, rgba(255,197,58,.25), rgba(250,250,250,1));box-shadow:0 8px 20px rgba(2,6,23,.06)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.05));opacity:.5}
+    .thumb:hover{transform:translateY(-3px);box-shadow:0 22px 40px rgba(2,6,23,.10)}
+
+    /* Footer */
+    footer{padding:36px 24px;color:var(--muted);text-align:center;background:linear-gradient(90deg, rgba(255,197,58,.10), rgba(255,255,255,1), rgba(255,197,58,.10));}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .actions{flex-wrap:wrap}
+    }
+    @media (max-width:560px){
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Primary">
+      <div class="brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>H.M. Cảnh</span>
+        <span class="tag">UX/UI Candidate</span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button id="btn-vi" class="active" aria-pressed="true">VI</button>
+          <button id="btn-en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="reveals hero" aria-labelledby="name">
+      <div class="avatar" aria-label="Ảnh chân dung">
+        <div class="avatar-inner"><img src="assets/avatar.jpg" alt="Hoàng Minh Cảnh" loading="eager"></div>
+      </div>
+      </div>
+      <div>
+        <h1 id="name">Hoàng Minh Cảnh</h1>
+        <p class="subtitle" id="role" data-vi="UX/UI Designer – Ứng tuyển HaraSocial (Haravan)" data-en="UX/UI Designer – Applying to HaraSocial (Haravan)"></p>
+        <div class="meta">
+          <a class="chip" href="mailto:Canh.hm@share4happy">✉ Canh.hm@share4happy</a>
+          <a class="chip" href="tel:08450005231">📞 0845 000 5231</a>
+          <span class="chip">📍 Bửu Long, Biên Hòa</span>
+          <a class="chip" href="https://web.facebook.com/share/1FGT6y1oGF/?mibextid=wwXIfr&_rdc=1&_rdr" target="_blank" rel="noopener"> Facebook</a>
+          <a class="chip" href="#"> GitHub</a>
+        </div>
+        <p class="hero-about" data-vi="Mình là sinh viên định hướng UX/UI, ưa sạch sẽ, hướng dữ liệu và accessibility. Mục tiêu là tối ưu luồng onboarding và quản trị chiến dịch cho HaraSocial, dùng Figma + design tokens để đảm bảo nhất quán và tốc độ triển khai." data-en="I’m a UX/UI‑oriented student focused on clean, data‑informed and accessible design. I aim to optimize onboarding and campaign management for HaraSocial using Figma and design tokens for consistency and velocity."></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact" data-vi="Liên hệ" data-en="Contact"></a>
+        </div>
+        <div class="hero-cols">
+          <div class="list">
+            <strong data-vi="Sở thích chuyên môn" data-en="Interests"></strong>
+            <ul>
+              <li data-vi="Design System, Tokens, Accessibility" data-en="Design System, Tokens, Accessibility"></li>
+              <li data-vi="UX Research, Usability Test" data-en="UX Research, Usability Test"></li>
+              <li data-vi="Social Commerce UX" data-en="Social Commerce UX"></li>
+            </ul>
+          </div>
+          <div class="list">
+            <strong data-vi="Học vấn nhanh" data-en="Education (quick)"></strong>
+            <ul>
+              <li data-vi="ĐH Lạc Hồng – CNTT (GPA 3.4/4.0)" data-en="Lac Hong University – CS (GPA 3.4/4.0)"></li>
+              <li data-vi="Google UX Design – Coursera (2024)" data-en="Google UX Design – Coursera (2024)"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVE -->
+    <section class="reveals" id="objective">
+      <h2>🎯 <span data-vi="Mục tiêu nghề nghiệp" data-en="Career Objective"></span></h2>
+      <p id="objective-text" class="muted" data-vi="Mong muốn gia nhập đội ngũ HaraSocial trong vai trò UX/UI Designer để thiết kế trải nghiệm mượt mà cho sản phẩm social commerce của Haravan. Tập trung vào luồng onboarding bán hàng, quản trị chiến dịch, và hệ thống component nhất quán; sử dụng Figma, design tokens, và nguyên tắc a11y để tăng tỉ lệ kích hoạt, giảm thời gian thao tác và cải thiện NPS."
+         data-en="Aspiring to join HaraSocial as a UX/UI Designer to craft smooth experiences for Haravan’s social‑commerce platform. Focus on seller onboarding flows, campaign management, and a consistent component system; leverage Figma, design tokens, and accessibility best practices to improve activation rate, reduce task time, and lift NPS."></p>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="reveals" id="education">
+      <h2>🎓 <span data-vi="Học vấn" data-en="Education"></span></h2>
+      <div class="grid">
+        <div class="card">
+          <strong id="edu-school" data-vi="Trường Đại học Lạc Hồng — CNTT (HCI/UX)" data-en="Lac Hong University — Computer Science (HCI/UX)"></strong>
+          <div class="muted">
+            <span id="edu-time" data-vi="2021 – nay" data-en="2021 – present"></span> · 
+            <span id="edu-gpa" data-vi="GPA: 3.4/4.0" data-en="GPA: 3.4/4.0"></span>
+          </div>
+          <ul>
+            <li data-vi="Học bổng Khuyến khích học tập (2023)" data-en="Merit Scholarship (2023)"></li>
+            <li data-vi="Nhóm trưởng đồ án HCI, xếp hạng 1/18 nhóm" data-en="HCI capstone team lead, ranked 1/18"></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong data-vi="Khóa Google UX Design (Coursera)" data-en="Google UX Design (Coursera)"></strong>
+          <div class="muted"><span data-vi="2024" data-en="2024"></span></div>
+          <ul>
+            <li data-vi="Hoàn thành 7 khóa: UX foundations, wireframe, prototype, usability" data-en="Completed 7 courses: UX foundations, wireframe, prototype, usability"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE / PROJECTS -->
+    <section class="reveals" id="experience">
+      <h2>🧩 <span data-vi="Kinh nghiệm & Dự án" data-en="Experience & Projects"></span></h2>
+      <div class="grid">
+        <div class="card">
+          <strong data-vi="Case study: Tối ưu Onboarding cho HaraSocial (giả lập)" data-en="Case Study: Optimizing HaraSocial Onboarding (simulated)"></strong>
+          <div class="muted"><span data-vi="2025" data-en="2025"></span> · <span data-vi="Cá nhân" data-en="Individual"></span></div>
+          <ul>
+            <li data-vi="Nghiên cứu nhanh (5 user interview), bản đồ hành trình và xác định pain-point khi tạo cửa hàng." data-en="Rapid research (5 user interviews), journey map, identified pain points in store creation."></li>
+            <li data-vi="Thiết kế flow đăng ký 3 bước, prototype high‑fidelity trên Figma; tạo 18 component theo design tokens." data-en="Designed a 3‑step signup flow, high‑fidelity prototype in Figma; built 18 components with design tokens."></li>
+            <li data-vi="Usability test (n=8): thời gian hoàn thành giảm 32%, lỗi nghiêm trọng giảm từ 6→2." data-en="Usability test (n=8): task time −32%, critical errors from 6→2."></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong data-vi="Thực tập UI/UX – EcoMart (ứng dụng mua sắm)" data-en="UI/UX Intern – EcoMart (shopping app)"></strong>
+          <div class="muted"><span data-vi="06–09/2024" data-en="Jun–Sep 2024"></span> · <span data-vi="Nhóm 4 người" data-en="Team of 4"></span></div>
+          <ul>
+            <li data-vi="Thiết kế UI responsive, auto layout; xây thư viện component (40+) và guideline handoff." data-en="Built responsive UI with auto‑layout; created component library (40+) and handoff guidelines."></li>
+            <li data-vi="Thiết lập tracking plan cho A/B test banner; CTR tăng 14% sau 3 tuần." data-en="Set tracking plan for banner A/B test; CTR +14% after 3 weeks."></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong data-vi="Dự án: Dashboard quản trị chiến dịch" data-en="Project: Campaign Management Dashboard"></strong>
+          <div class="muted"><span data-vi="2024" data-en="2024"></span> · <span data-vi="Môn Thiết kế Tương tác" data-en="Interaction Design course"></span></div>
+          <ul>
+            <li data-vi="Thiết kế IA, wireframe đến hi‑fi; biểu đồ hiệu quả, lịch đăng, lịch sử bình luận." data-en="Designed IA, wireframes to hi‑fi; performance charts, posting calendar, comment history."></li>
+            <li data-vi="Chuẩn hoá accessibility (WCAG AA), contrast & focus; thêm keyboard shortcuts." data-en="Applied accessibility (WCAG AA), contrast & focus; added keyboard shortcuts."></li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong data-vi="Nghiên cứu UX: Shuttle nội khu trường" data-en="UX Research: Campus Shuttle"></strong>
+          <div class="muted"><span data-vi="2023" data-en="2023"></span> · <span data-vi="Vai trò: Researcher" data-en="Role: Researcher"></span></div>
+          <ul>
+            <li data-vi="Khảo sát 120 sinh viên, phỏng vấn 10 người; xác định 3 persona chính." data-en="Surveyed 120 students, interviewed 10; identified 3 key personas."></li>
+            <li data-vi="Đề xuất thông báo real‑time và tối ưu lộ trình; mức hài lòng giả lập +22%." data-en="Proposed real‑time alerts and route optimization; simulated satisfaction +22%."></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO GLIMPSE (Images) -->
+    <section class="reveals" id="portfolio">
+      <h2>🖼️ <span data-vi="Hình ảnh dự án" data-en="Portfolio Glimpse"></span> <span class="mark" aria-hidden="true"></span></h2>
+      <div class="gallery">
+        <a class="thumb" href="#" aria-label="Project cover 1">
+          <img src="assets/cover1.jpg" alt="Project preview 1" onerror="this.style.display='none'">
+        </a>
+        <a class="thumb" href="#" aria-label="Project cover 2">
+          <img src="assets/cover2.jpg" alt="Project preview 2" onerror="this.style.display='none'">
+        </a>
+        <a class="thumb" href="#" aria-label="Project cover 3">
+          <img src="assets/cover3.jpg" alt="Project preview 3" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <p class="muted" style="margin-top:10px" data-vi="Mẹo: thêm 3 ảnh vào thư mục assets/ để hiển thị bìa dự án." data-en="Tip: add 3 images to the assets/ folder to show project covers."></p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="reveals" id="skills">
+      <h2>🛠️ <span data-vi="Kỹ năng" data-en="Skills"></span></h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Design</strong>
+          <ul>
+            <li>Figma, FigJam, Auto‑layout, Variants, Component props</li>
+            <li>Design System, Design tokens, Responsive UI</li>
+            <li>Typography, Color, Spacing, Iconography</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>UX</strong>
+          <ul>
+            <li>User Interview, Persona, Journey Map, IA</li>
+            <li>Wireframe → Prototype → Usability Testing</li>
+            <li>Heuristics, Accessibility (WCAG AA)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Analytics & Collab</strong>
+          <ul>
+            <li>Basic A/B Testing, Event Tracking Plan</li>
+            <li>Jira, Notion, Confluence, Git (cơ bản)</li>
+            <li>HTML/CSS (cơ bản) cho handoff</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Soft</strong>
+          <ul>
+            <li>Communication, Presentation, Storytelling</li>
+            <li>Time Management, Teamwork, Ownership</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS / CERTS / ACTIVITIES -->
+    <section class="reveals" id="awards">
+      <h2>🏅 <span data-vi="Giải thưởng · Chứng chỉ · Hoạt động" data-en="Awards · Certificates · Activities"></span></h2>
+      <div class="grid">
+        <div class="card">
+          <ul>
+            <li data-vi="Top 10 – UI Design Challenge (2024)" data-en="Top 10 – UI Design Challenge (2024)"></li>
+            <li data-vi="Tình nguyện viên Tech4Good (2023)" data-en="Tech4Good Volunteer (2023)"></li>
+            <li data-vi="CLB UI/UX – Phó ban học thuật (2024)" data-en="UI/UX Club – Academic Vice Lead (2024)"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBY -->
+    <section class="reveals" id="hobby">
+      <h2>✨ <span data-vi="Sở thích" data-en="Hobbies"></span></h2>
+      <p class="muted" data-vi="Chạy bộ buổi sáng, phác thảo icon tối giản." data-en="Morning runs; sketching minimalist icons."></p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="reveals" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">📨 <span data-vi="Liên hệ" data-en="Contact"></span></h2>
+      <div class="grid">
+        <a class="btn" href="mailto:Canh.hm@share4happy" aria-label="Email">✉ <span>Canh.hm@share4happy</span></a>
+        <a class="btn" href="tel:08450005231" aria-label="Call">☎ <span>0845 000 5231</span></a>
+        <a class="btn" href="https://web.facebook.com/share/1FGT6y1oGF/?mibextid=wwXIfr&_rdc=1&_rdr" target="_blank" rel="noopener" aria-label="Facebook">𝔽 <span>Facebook</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© <span id="year"></span> Hoàng Minh Cảnh · <span class="muted" data-vi="CV điện tử song ngữ cho vị trí UX/UI Designer – HaraSocial (Haravan)." data-en="Bilingual e‑CV for UX/UI Designer – HaraSocial (Haravan)."></span></small>
+  </footer>
+
+  <script>
+    // ===== Language toggle (VI/EN) =====
+    const btnVI = document.getElementById('btn-vi');
+    const btnEN = document.getElementById('btn-en');
+    const translatables = document.querySelectorAll('[data-vi]');
+
+    function setLang(lang){
+      translatables.forEach(el=>{
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+      btnVI.classList.toggle('active', lang==='vi');
+      btnEN.classList.toggle('active', lang==='en');
+      btnVI.setAttribute('aria-pressed', lang==='vi');
+      btnEN.setAttribute('aria-pressed', lang==='en');
+      localStorage.setItem('lang', lang);
+    }
+    btnVI.addEventListener('click', ()=>setLang('vi'));
+    btnEN.addEventListener('click', ()=>setLang('en'));
+    setLang(localStorage.getItem('lang')||'vi');
+
+    // ===== Reveal on scroll (subtle) =====
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target); }
+      })
+    }, {threshold:.15});
+    document.querySelectorAll('section').forEach(sec=>io.observe(sec));
+
+    // ===== Year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Helpful notes for editing =====
+    /*
+      — Thay ảnh: tạo thư mục /assets và thêm avatar.jpg (120x120 trở lên).
+      — Cập nhật email nếu cần TLD hợp lệ (vd: Canh.hm@share4happy.com).
+      — Điền GitHub link thật vào # trong id="gh".
+      — Đổi data-vi/data-en để hiệu chỉnh nội dung song ngữ.
+      — Tất cả KPI và kinh nghiệm là mô phỏng theo yêu cầu bài tập.
+    */
+  </script>
+</body>
+</html>
+    
